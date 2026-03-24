@@ -1,0 +1,23 @@
+ion-list {
+  background: transparent !important;
+}
+
+ion-item {
+  --background: #1e1e1e;
+  --border-color: #333;
+  --border-radius: 12px;
+  --highlight-color-focused: #ffa500; 
+  
+  margin-bottom: 18px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s ease;
+
+  &.item-has-focus {
+    box-shadow: 0 0 12px rgba(255, 165, 0, 0.3);
+  }
+}
+
+ion-input, ion-textarea {
+  font-size: 1.1rem;
+  --padding-start: 10px;
+}

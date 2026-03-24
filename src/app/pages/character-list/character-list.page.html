@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    
+    <ion-title>{{ dragonballService.currentSaga() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark">
+  
+  <ion-grid>
+    <ion-row>
+      
+      @for (char of dragonballService.filteredCharacters(); track char.id) {
+        
+        <ion-col size="6" size-md="4" size-lg="3">
+          
+          <app-character-card [character]="char"></app-character-card>
+
+        </ion-col>
+
+      } @empty {
+        <ion-col size="12" class="ion-text-center ion-padding">
+          <p style="color: #ffcc00; font-size: 1.2rem;">No hay personajes registrados en esta saga aún.</p>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/character-create" color="warning">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

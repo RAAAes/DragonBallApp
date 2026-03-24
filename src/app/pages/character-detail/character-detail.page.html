@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ character()?.name || 'Cargando...' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark" class="ion-padding">
+  
+  @if (character(); as char) {
+    
+    <div class="image-container ion-text-center">
+      <img [src]="char.image" [alt]="char.name" class="main-char-img" />
+    </div>
+
+    <ion-card class="info-main-card">
+      <ion-card-header>
+        <ion-card-title color="warning">{{ char.name }}</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p><strong>Raza:</strong> <ion-badge color="primary">{{ char.race }}</ion-badge></p>
+        <p><strong>Género:</strong> {{ char.gender }}</p>
+        <p><strong>Ki Base:</strong> {{ char.ki }}</p>
+        <p><strong>Ki Máximo:</strong> {{ char.maxKi }}</p>
+        <p><strong>Afiliación:</strong> {{ char.affiliation }}</p>
+        
+        <br>
+        <p class="description-text">{{ char.description }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <h2 class="section-title">Planeta de Origen</h2>
+    <ion-card class="planet-card">
+      <div class="planet-img-wrapper">
+        <img [src]="char.originPlanet.image" class="planet-img" />
+        <ion-badge [color]="char.originPlanet.isDestroyed ? 'danger' : 'success'" class="planet-status">
+          {{ char.originPlanet.isDestroyed ? 'Destruido' : 'Activo' }}
+        </ion-badge>
+      </div>
+      <ion-card-header>
+        <ion-card-title>{{ char.originPlanet.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ char.originPlanet.description }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    @if (char.transformations && char.transformations.length > 0) {
+      <h2 class="section-title">Transformaciones</h2>
+      <ion-grid class="ion-no-padding">
+        <ion-row class="ion-justify-content-center">
+          @for (trans of char.transformations; track trans.id) {
+            <ion-col size="6" size-md="4" size-lg="3">
+              <ion-card class="transformation-card"> 
+                <div class="trans-img-container">
+                  <img [src]="trans.image" class="trans-img" />
+                </div>
+                <ion-card-content class="trans-content">
+                  <strong class="trans-name">{{ trans.name }}</strong>
+                  <p class="trans-ki">Ki: {{ trans.ki }}</p>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    }
+
+  } @else {
+    <div class="ion-text-center loading-container">
+      <ion-spinner color="warning" name="crescent"></ion-spinner>
+      <p>Buscando en los archivos de la Capsule Corp...</p>
+    </div>
+  }
+</ion-content>

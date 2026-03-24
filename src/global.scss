@@ -35,3 +35,44 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555; 
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffa500; 
+}
+
+ion-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  padding: 10px; 
+}
+
+ion-col {
+  flex: 0 0 50% !important;
+  max-width: 50% !important;
+  padding: 8px; 
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 768px) {
+    flex: 0 0 33.333% !important;
+    max-width: 33.333% !important;
+  }
+
+  @media (min-width: 992px) {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+  }
+}

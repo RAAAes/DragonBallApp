@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text="Cancelar"></ion-back-button>
+    </ion-buttons>
+    
+    <ion-title>{{ isEditMode ? 'Editar Guerrero' : 'Nuevo Guerrero' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark" class="ion-padding">
+
+  <form #personajeForm="ngForm">
+    
+    <ion-list style="background: transparent;">
+      
+      <ion-item color="dark">
+        <ion-input name="nombre" label="Nombre:" labelPlacement="floating" placeholder="Ej. Broly" [(ngModel)]="nuevoPersonaje.name" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-input name="raza" label="Raza:" labelPlacement="floating" placeholder="Ej. Saiyan..." [(ngModel)]="nuevoPersonaje.race" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-input name="ki" label="Nivel de Ki:" labelPlacement="floating" placeholder="Ej. 10.000.000" [(ngModel)]="nuevoPersonaje.ki" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-input name="maxKi" label="Ki Máximo:" labelPlacement="floating" placeholder="Ej. 20.000.000" [(ngModel)]="nuevoPersonaje.maxKi" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-input name="imagen" label="URL de la Foto:" labelPlacement="floating" placeholder="https://..." [(ngModel)]="nuevoPersonaje.image" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-input name="afiliacion" label="Afiliación:" labelPlacement="floating" placeholder="Ej. Z Fighter..." [(ngModel)]="nuevoPersonaje.affiliation" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-select name="genero" label="Género:" labelPlacement="floating" [(ngModel)]="nuevoPersonaje.gender" required>
+          <ion-select-option value="Male">Masculino</ion-select-option>
+          <ion-select-option value="Female">Femenino</ion-select-option>
+          <ion-select-option value="Other">Otro</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-list-header>
+        <ion-label color="warning">Datos del Planeta natal</ion-label>
+      </ion-list-header>
+
+      <ion-item color="dark">
+        <ion-input name="planetaNombre" label="Nombre del Planeta:" labelPlacement="floating" [(ngModel)]="nuevoPersonaje.originPlanet.name" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-input name="planetaImagen" label="URL Imagen Planeta:" labelPlacement="floating" [(ngModel)]="nuevoPersonaje.originPlanet.image" required></ion-input>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-textarea name="planetaDesc" label="Descripción del Planeta:" labelPlacement="floating" [(ngModel)]="nuevoPersonaje.originPlanet.description" required></ion-textarea>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-toggle name="planetaDestruido" [(ngModel)]="nuevoPersonaje.originPlanet.isDestroyed" color="danger">
+          ¿Planeta Destruido?
+        </ion-toggle>
+      </ion-item>
+
+      <ion-item color="dark">
+        <ion-textarea name="descripcion" label="Biografía:" labelPlacement="floating" placeholder="Escribe su historia aquí..." rows="4" [(ngModel)]="nuevoPersonaje.description" required></ion-textarea>
+      </ion-item>
+
+    </ion-list>
+
+    <ion-button 
+      expand="block" 
+      color="warning" 
+      class="ion-margin-top" 
+      (click)="guardar()" 
+      [disabled]="personajeForm.invalid">
+      
+      <ion-icon slot="start" [name]="isEditMode ? 'create-outline' : 'save-outline'"></ion-icon>
+      {{ isEditMode ? 'Guardar Cambios' : 'Crear Personaje' }}
+    </ion-button>
+
+  </form>
+</ion-content>

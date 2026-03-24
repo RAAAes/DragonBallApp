@@ -1,0 +1,139 @@
+/* Estilos extra para la nueva información */
+
+.main-char-img {
+  max-height: 300px; 
+  filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.5));
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #ffcc00; 
+  text-align: center; 
+  margin: 30px 0 15px; 
+  font-weight: 800; 
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-main-card {
+  --background: #2a2a2a;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+/* Tarjeta del Planeta */
+.planet-card {
+  --background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 15px;
+  overflow: hidden;
+
+  .planet-img-wrapper {
+    position: relative;
+    height: 150px;
+    background: #000;
+    
+    .planet-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+    }
+
+    .planet-status {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-weight: bold;
+    }
+  }
+}
+
+.description-text {
+  text-align: justify; 
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+.loading-container {
+  margin-top: 100px;
+  ion-spinner { width: 50px; height: 50px; }
+  p { color: #ffffff; font-size: 1.2rem; margin-top: 20px; }
+}
+
+/* (Mantenemos aquí los estilos de transformation-card que ya teníamos) */
+
+.trans-section-title {
+  color: #ffcc00; 
+  text-align: center; 
+  margin-top: 30px; 
+  font-weight: 800; 
+  text-transform: uppercase;
+}
+
+.transformation-card {
+  border-radius: 12px;
+  border: 1px solid #333;
+  margin: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  background: white; 
+  height: calc(100% - 20px); 
+  display: flex;
+  flex-direction: column;
+}
+
+.trans-img-container, .planet-img-wrapper {
+  height: 160px; /* Altura fija para todos */
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain; /* Para personajes */
+  }
+}
+
+/* Para el planeta, quizás prefieras 'cover' para que llene el espacio */
+.planet-img {
+  object-fit: cover !important; 
+}
+
+.trans-img {
+  height: 100%; 
+  object-fit: contain; 
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+
+.trans-content {
+  padding: 15px !important;
+  text-align: center;
+  flex-grow: 1; 
+}
+
+.trans-name {
+  color: #ffc107; 
+  font-size: 1.2rem; 
+  display: block; 
+  margin-bottom: 8px;
+}
+
+.trans-ki {
+  font-size: 1rem; 
+  color: #222222; 
+  font-weight: bold; 
+  margin: 0;
+}
+
+
+ion-row {
+  width: 100%;
+}
+
+
+ion-col {
+  display: flex;
+  justify-content: center;
+}

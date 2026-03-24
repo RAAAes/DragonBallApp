@@ -1,0 +1,27 @@
+<ion-card class="character-card" [routerLink]="['/personaje', character().id]">
+  
+  <div class="img-container">
+    <div class="action-buttons">
+      <ion-button fill="clear" class="btn-edit" (click)="irAEditar($event)">
+        <ion-icon name="pencil-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="btn-delete" (click)="borrarPersonaje($event)">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+
+    <img [src]="character().image" 
+         [alt]="character().name"
+         onerror="this.src='https://web.dragonball-api.com/images-compress/logo_dragonballapi.webp'"     
+    />
+
+  </div>
+
+  <div class="info-container">
+    <h2 class="char-name">{{ character().name }}</h2>
+    <h3 class="char-race">{{ character().race }}</h3>
+    
+    <p class="char-ki"><span class="ki-label">Ki:</span> {{ character().ki }}</p>
+  </div>
+
+</ion-card>
